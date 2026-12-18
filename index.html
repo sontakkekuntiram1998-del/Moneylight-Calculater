@@ -119,10 +119,20 @@ h4.sec{margin:20px 0 2px;font-size:14px}
 @media(hover:none){.kbhint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:50;animation:pop .2s}
+/* v2: fit calculator to any window height (no cut-off keys) */
+#cxp-std.active{height:100%;min-height:0}
+#cxp-std .cx-grid,#cxp-std .cx-calc{min-height:0}
+.cx-display{min-height:clamp(92px,16dvh,150px);padding-top:clamp(26px,4.5dvh,34px)}
+.cx-keys{grid-auto-rows:minmax(36px,1fr)}
+.cx-keys button{font-size:clamp(16px,3.3dvh,22px)}
+.cx-keys button.fn{font-size:clamp(13px,2.4dvh,16px)}
+.cx-keys button.op{font-size:clamp(20px,4dvh,27px)}
+.cx-keys button.eq{font-size:clamp(22px,4.5dvh,30px)}
+@media(max-height:620px){.kbhint{display:none}}
 </style>
 </head><body>
 <div class="app">
-<header class="top"><div class="logo">ML</div><div><b>Moneylight</b><small>Calculators</small></div><span id="cxTitle" aria-live="polite"></span><button id="themeBtn" class="tbtn" type="button" onclick="cycleTheme()" aria-label="Theme">🌓</button></header>
+<header class="top"><div class="logo">ML</div><div><b>Moneylight</b><small>Calculators · v2</small></div><span id="cxTitle" aria-live="polite"></span><button id="themeBtn" class="tbtn" type="button" onclick="cycleTheme()" aria-label="Theme">🌓</button></header>
 <main>
  <section class="cx-pane active" id="cxp-std" aria-label="Standard calculator"><div class="cx-grid">
   <div class="cx-calc">
