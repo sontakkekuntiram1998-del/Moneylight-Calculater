@@ -3,7 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Moneylight Calculators</title>
-<meta name="description" content="Standard, EMI, Percentage and Area calculators">
 <meta name="theme-color" content="#134e4a">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,9 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="ML Calc">
 <meta name="application-name" content="Moneylight Calculators">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" id="icoLink" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23134e4a'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='%23f59e0b' font-family='Arial'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleIco" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23134e4a'/%3E%3C/svg%3E">
 <style>
 :root{--bg:#e6eeec;--surf:#fff;--ink:#0b2421;--mut:#5a7673;--line:#d3e1de;--pri:#134e4a;--pri2:#1d7a72;--amb:#f59e0b;--amb2:#ffb83d;--ambink:#3b2400;--key:#fff;--fn:#e3eeeb;--good:#15803d;--bad:#dc2626;--shadow:0 1px 0 #fff inset,0 3px 0 rgba(11,36,33,.13);--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root{--bg:#041210;--surf:#0c2421;--ink:#e6f3f0;--mut:#8fb0aa;--line:#1b3d38;--key:#14352f;--fn:#1b3f39;--good:#4ade80;--bad:#f87171;--shadow:0 1px 0 rgba(255,255,255,.07) inset,0 3px 0 rgba(0,0,0,.5)}}
@@ -106,12 +104,11 @@ h4.sec{margin:20px 0 2px;font-size:14px}
 @media(max-height:660px){.top{padding-bottom:40px}.cx-display{min-height:104px;padding-top:28px}.cx-keys{gap:6px;grid-auto-rows:minmax(44px,1fr)}.cx-keys button{font-size:18px}}
 @media(hover:none){.kbhint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#installBtn{border:0;background:var(--amb);color:var(--ambink);font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:99px;box-shadow:0 4px 12px #0004}#installBtn[hidden]{display:none}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--sab));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:50;animation:pop .2s}
 </style>
 </head><body>
 <div class="app">
-<header class="top"><div class="logo">ML</div><div><b>Moneylight</b><small>Calculators</small></div><span id="cxTitle" aria-live="polite"></span><button id="installBtn" type="button" hidden>📲 Install</button></header>
+<header class="top"><div class="logo">ML</div><div><b>Moneylight</b><small>Calculators</small></div><span id="cxTitle" aria-live="polite"></span></header>
 <main>
  <section class="cx-pane active" id="cxp-std" aria-label="Standard calculator"><div class="cx-grid">
   <div class="cx-calc">
@@ -522,12 +519,14 @@ function cxInit(){
 }
 cxInit();
 
-/* ---- installable app: service worker + Install button ---- */
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-let _dip=null; const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); _dip=e; if(!standalone) $('installBtn').hidden=false; });
-window.addEventListener('appinstalled',()=>{ $('installBtn').hidden=true; toast('App install ho gaya ✔'); });
-$('installBtn').onclick=async()=>{ if(_dip){ _dip.prompt(); await _dip.userChoice; _dip=null; $('installBtn').hidden=true; } };
-if(!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)){ $('installBtn').hidden=false; $('installBtn').onclick=()=>toast('Safari me Share ⬆ → "Add to Home Screen" dabayein'); }
+/* ---- PWA: home-screen icon + manifest generated at runtime (no external files) ---- */
+(function(){ try{
+  const c=document.createElement('canvas'); c.width=c.height=512; const g=c.getContext('2d');
+  g.fillStyle='#134e4a'; g.fillRect(0,0,512,512); g.fillStyle='#f59e0b'; g.font='800 230px Arial,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('ML',256,276);
+  const png=c.toDataURL('image/png'); $('appleIco').href=png; $('icoLink').href=png;
+  const m={name:'Moneylight Calculators',short_name:'ML Calc',display:'standalone',orientation:'portrait',background_color:'#134e4a',theme_color:'#134e4a',start_url:location.href.split('#')[0],icons:[{src:png,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  const l=document.createElement('link'); l.rel='manifest'; l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'})); document.head.appendChild(l);
+}catch(e){} })();
+
 </script>
 </body></html>
